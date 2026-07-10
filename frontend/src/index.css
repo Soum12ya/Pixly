@@ -1,0 +1,173 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900,400,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --font-heading: 'Cabinet Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 98%;
+        --foreground: 0 0% 4%;
+        --card: 0 0% 98%;
+        --card-foreground: 0 0% 4%;
+        --popover: 0 0% 98%;
+        --popover-foreground: 0 0% 4%;
+        --primary: 0 0% 4%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 0 0% 96%;
+        --secondary-foreground: 0 0% 4%;
+        --muted: 0 0% 96%;
+        --muted-foreground: 0 0% 45%;
+        --accent: 3 100% 59%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 3 100% 59%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 0 0% 90%;
+        --input: 0 0% 90%;
+        --ring: 0 0% 4%;
+        --radius: 0px;
+    }
+    .dark {
+        --background: 0 0% 4%;
+        --foreground: 0 0% 98%;
+        --card: 0 0% 4%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 4%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 0 0% 98%;
+        --primary-foreground: 0 0% 4%;
+        --secondary: 0 0% 9%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 9%;
+        --muted-foreground: 0 0% 64%;
+        --accent: 3 100% 59%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 3 100% 59%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 0 0% 13%;
+        --input: 0 0% 13%;
+        --ring: 0 0% 83%;
+    }
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    background-blend-mode: multiply;
+}
+
+.dark body {
+    background-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.font-heading { font-family: var(--font-heading); }
+.font-sans { font-family: var(--font-sans); }
+.font-mono { font-family: var(--font-mono); }
+
+/* Selection */
+::selection {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+}
+
+/* Focus */
+*:focus-visible {
+    outline: 2px solid hsl(var(--foreground));
+    outline-offset: 2px;
+}
+
+/* Buttons: brutalist hover */
+.btn-brut {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid hsl(var(--foreground));
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease, color 100ms ease;
+    cursor: pointer;
+}
+.btn-brut:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 0 hsl(var(--foreground));
+}
+.btn-brut:active:not(:disabled) {
+    transform: translate(0, 0);
+    box-shadow: 0 0 0 0 hsl(var(--foreground));
+}
+.btn-brut:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.btn-brut-outline {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+}
+
+/* Input reset */
+.input-brut {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: hsl(var(--background));
+    border: 1px solid hsl(var(--border));
+    border-radius: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: hsl(var(--foreground));
+    transition: border-color 100ms ease;
+}
+.input-brut:focus {
+    outline: none;
+    border-color: hsl(var(--foreground));
+}
+
+/* Utility: hide scrollbar horizontal snap */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Heart pop animation */
+@keyframes heartPop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+.heart-pop { animation: heartPop 300ms ease; }
+
+/* Marquee for auth page */
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.marquee-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+}
+
+/* Grid ledger separator */
+.ledger-row + .ledger-row {
+    border-top: 1px solid hsl(var(--border));
+}

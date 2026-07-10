@@ -1,0 +1,71 @@
+# docker-compose.yml — LOCAL DEVELOPMENT
+#
+# Runs the whole stack with hot reload for the backend.
+# Frontend runs the CRA dev server directly for HMR.
+#
+# Usage:
+#   docker compose up --build
+#   → open http://localhost:3000  (frontend)
+#   → backend is at http://localhost:8001
+#
+# For production, use docker-compose.prod.yml instead.
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"    # comment out for prod-like isolation
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      DB_NAME: ${DB_NAME:-pixly}
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@pixly.app}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@1234}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      UPLOADS_DIR: /app/backend/uploads
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./backend:/app/backend
+      - uploads_data:/app/backend/uploads
+    command: >
+      uvicorn server:app --host 0.0.0.0 --port 8001 --reload
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app/frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      REACT_APP_BACKEND_URL: http://localhost:8001
+      WDS_SOCKET_PORT: "3000"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./frontend:/app/frontend
+      - frontend_node_modules:/app/frontend/node_modules
+    ports:
+      - "3000:3000"
+    command: sh -c "yarn install --frozen-lockfile --network-timeout 600000 && yarn start"
+
+volumes:
+  mongo_data:
+  uploads_data:
+  frontend_node_modules:
