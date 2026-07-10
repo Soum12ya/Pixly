@@ -2,7 +2,8 @@
 
 A full-stack, production-shaped photo-sharing social platform — think Instagram's core loop (profiles, posts, follows, likes, comments, stories, DMs) built from scratch with a real auth system, real-time chat, and a real deployment pipeline. The UI leans into a **Neo-Brutalist editorial aesthetic** — bold type, hard borders, high-contrast layout — rather than a generic template look.
 
-**Live demo:** _add your deployed URL here once you have one_
+**Live demo:** Coming Soon
+
 **Stack:** FastAPI · MongoDB (Motor async driver) · React · Docker · Nginx
 
 ---
